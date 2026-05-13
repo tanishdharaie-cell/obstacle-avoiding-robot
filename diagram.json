@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno1", "top": 240, "left": 110, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": 60,
+      "left": 110,
+      "attrs": { "distance": "50" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 60,
+      "left": 330,
+      "attrs": { "temperature": "28", "humidity": "65" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "motorA1",
+      "top": 460,
+      "left": 10,
+      "attrs": { "label": "Left Motor" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "motorB1",
+      "top": 460,
+      "left": 290,
+      "attrs": { "label": "Right Motor" }
+    }
+  ],
+  "connections": [
+    [ "ultrasonic1:VCC", "uno1:5V", "red", [] ],
+    [ "ultrasonic1:GND", "uno1:GND", "black", [] ],
+    [ "ultrasonic1:TRIG", "uno1:9", "green", [] ],
+    [ "ultrasonic1:ECHO", "uno1:10", "yellow", [] ],
+    [ "dht1:VCC", "uno1:5V", "red", [] ],
+    [ "dht1:GND", "uno1:GND", "black", [] ],
+    [ "dht1:SDA", "uno1:2", "blue", [] ],
+    [ "motorA1:GND", "uno1:GND", "black", [] ],
+    [ "motorA1:V+", "uno1:5V", "red", [] ],
+    [ "motorA1:PWM", "uno1:5", "orange", [] ],
+    [ "motorB1:GND", "uno1:GND", "black", [] ],
+    [ "motorB1:V+", "uno1:5V", "red", [] ],
+    [ "motorB1:PWM", "uno1:6", "purple", [] ]
+  ],
+  "dependencies": {}
+}
